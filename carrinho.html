@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco Ativo | Carrinho</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela">
+    <div class="folha topo-esq" data-folha></div>
+    <div class="folha topo-dir" data-folha></div>
+
+    <div class="cabecalho-loja">
+      <div class="linha-topo">
+        <a href="loja.html" class="icone-menu" data-icone="menu" style="text-decoration:none"></a>
+        <div class="logo-pequeno" data-logo></div>
+        <div style="width:24px"></div>
+      </div>
+    </div>
+
+    <div class="corpo-carrinho">
+      <h1 class="titulo-pagina">Seu Carrinho</h1>
+      <div id="listaCarrinho"></div>
+
+      <div class="resumo-pedido" id="resumoPedido" style="display:none">
+        <div class="linha-resumo"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+        <div class="linha-resumo"><span>Taxa de entrega</span><span id="taxa">R$ 5,00</span></div>
+        <div class="linha-resumo total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      </div>
+
+      <button class="btn-principal" id="btnFinalizar" style="width:100%; margin-top:20px; display:none" onclick="window.location.href='finalizar-pedido.html'">FINALIZAR PEDIDO</button>
+    </div>
+
+    <div class="rodape-madeira">
+      <div class="tabua fina"></div>
+      <p class="rodape-texto">@ Suco Ativo, Natural, Fresco e Ativo!</p>
+    </div>
+  </div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script>
+    const TAXA_ENTREGA = 5.0;
+
+    function renderizarCarrinho(){
+      PRODUTOS = obterProdutos();
+      const carrinho = obterCarrinho();
+      const lista = document.getElementById('listaCarrinho');
+      const resumo = document.getElementById('resumoPedido');
+      const btn = document.getElementById('btnFinalizar');
+
+      if(carrinho.length === 0){
+        lista.innerHTML = '<p class="vazio">Seu carrinho esta vazio. Que tal escolher um suco?</p>';
+        resumo.style.display = 'none';
+        btn.style.display = 'none';
+        return;
+      }
+
+      lista.innerHTML = carrinho.map(item => {
+        const p = PRODUTOS.find(prod => prod.id === item.id);
+        if(!p) return '';
+        const chave = item.chave || item.id;
+        return `
+        <div class="item-carrinho">
+          <div class="imagem-produto" style="background:linear-gradient(180deg, ${p.cores[1]}33, ${p.cores[1]}11)">
+            ${imagemProduto(p)}
+          </div>
+          <div class="item-info">
+            <div class="nome-produto">${p.nome}</div>
+            <div class="item-preco-unit">${formatarPreco(p.preco)} / un.</div>
+            <div class="item-preco-unit">${item.acucar || 'Sem acucar'}</div>
+            <div class="controle-qtd">
+              <button onclick="alterarQtd('${chave}', -1); renderizarCarrinho()">-</button>
+              <span>${item.qtd}</span>
+              <button onclick="alterarQtd('${chave}', 1); renderizarCarrinho()">+</button>
+              <button class="btn-remover" onclick="removerDoCarrinho('${chave}'); renderizarCarrinho()">remover</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const subtotal = subtotalCarrinho();
+      const total = subtotal + TAXA_ENTREGA;
+      document.getElementById('subtotal').textContent = formatarPreco(subtotal);
+      document.getElementById('taxa').textContent = formatarPreco(TAXA_ENTREGA);
+      document.getElementById('total').textContent = formatarPreco(total);
+      resumo.style.display = 'block';
+      btn.style.display = 'block';
+    }
+
+    renderizarCarrinho();
+  </script>
+</body>
+</html>

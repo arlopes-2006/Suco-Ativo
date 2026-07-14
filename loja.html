@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco Ativo | Loja</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela app-com-menu">
+    <aside class="menu-lateral" id="menuCliente">
+      <div class="menu-cabecalho">
+        <div class="logo-pequeno" data-logo></div>
+        <button class="botao-fechar" onclick="alternarMenuCliente()">x</button>
+      </div>
+      <button class="item-menu ativo" data-cliente-aba="loja">Loja</button>
+      <button class="item-menu" data-cliente-aba="perfil">Meu perfil</button>
+      <button class="item-menu" data-cliente-aba="plano">Meu plano</button>
+      <a class="item-menu link-menu" href="carrinho.html">Carrinho</a>
+      <button class="item-menu sair" onclick="sair()">Sair</button>
+    </aside>
+
+    <div class="sobreposicao-menu" id="overlayCliente" onclick="alternarMenuCliente()"></div>
+
+    <div class="folha topo-esq" data-folha></div>
+    <div class="folha topo-dir" data-folha></div>
+
+    <div class="cabecalho-loja">
+      <div class="linha-topo">
+        <button class="icone-menu botao-icone" onclick="alternarMenuCliente()" title="Menu" data-icone="menu"></button>
+        <div class="logo-pequeno" data-logo></div>
+        <div class="icones-direita">
+          <a href="carrinho.html" class="icone-acao" data-icone="carrinho">
+            <span class="bolha-contador" data-bolha-carrinho>0</span>
+          </a>
+        </div>
+      </div>
+
+      <h1 class="saudacao">Ola, <span id="nomeUsuario">Visitante</span>!</h1>
+      <p class="subsaudacao" id="descricaoLoja">Assine um plano ou compre seus sucos avulsos.</p>
+
+      <div class="entrega">
+        <span data-icone="local"></span>
+        Entregar em: <b id="enderecoUsuario">Av. Brasil, 1234 - Centro</b>
+      </div>
+    </div>
+
+    <main>
+      <section class="aba-cliente ativa" id="aba-cliente-loja">
+        <div class="cartao-info-loja" id="infoLoja"></div>
+
+        <div class="planos-assinatura">
+          <div class="titulo-secao">Planos de assinatura</div>
+          <div class="grade-planos">
+            <button class="cartao-plano" onclick="assinarPlano('Essencial', 89.90, 8)">
+              <strong>Essencial</strong><span>8 sucos/mes</span><b>R$ 89,90</b>
+            </button>
+            <button class="cartao-plano destaque" onclick="assinarPlano('Ativo', 129.90, 12)">
+              <strong>Ativo</strong><span>12 sucos/mes</span><b>R$ 129,90</b>
+            </button>
+            <button class="cartao-plano" onclick="assinarPlano('Familia', 219.90, 24)">
+              <strong>Familia</strong><span>24 sucos/mes</span><b>R$ 219,90</b>
+            </button>
+          </div>
+        </div>
+
+        <div class="barra-busca">
+          <span data-icone="busca"></span>
+          <input type="text" id="campoBusca" placeholder="Buscar suco avulso...">
+        </div>
+
+        <div class="categorias" id="listaCategorias"></div>
+        <div class="titulo-secao titulo-compras">Compra avulsa</div>
+        <div class="grade-produtos" id="gradeProdutos"></div>
+      </section>
+
+      <section class="aba-cliente" id="aba-cliente-perfil">
+        <div class="painel-admin painel-cliente">
+          <div class="titulo-secao">Meu perfil</div>
+          <form id="formPerfil" class="form-admin">
+            <label class="rotulo-campo" for="perfilNome">Nome</label>
+            <input type="text" id="perfilNome" required>
+            <label class="rotulo-campo" for="perfilIdade">Idade</label>
+            <input type="number" id="perfilIdade" min="0">
+            <label class="rotulo-campo" for="perfilAltura">Altura</label>
+            <input type="text" id="perfilAltura" placeholder="Ex: 1,70m">
+            <label class="rotulo-campo" for="perfilSexo">Sexo</label>
+            <select id="perfilSexo">
+              <option value="">Selecione</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Outro">Outro</option>
+              <option value="Prefiro nao informar">Prefiro nao informar</option>
+            </select>
+            <label class="rotulo-campo" for="perfilEndereco">Endereco principal de entrega</label>
+            <input type="text" id="perfilEndereco">
+            <label class="rotulo-campo" for="perfilFoto">Foto</label>
+            <input type="file" id="perfilFoto" accept="image/*">
+            <div class="perfil-preview" id="perfilPreview"></div>
+            <div class="plano-atual" id="perfilPlanoAtual"></div>
+            <button type="submit" class="btn-principal">SALVAR PERFIL</button>
+            <p class="mensagem-sucesso" id="msgPerfil"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="aba-cliente" id="aba-cliente-plano">
+        <div class="painel-admin painel-cliente">
+          <div class="titulo-secao">Meu plano</div>
+          <div id="detalhePlano" class="detalhe-plano"></div>
+          <div class="titulo-secao titulo-compras">Sabores para receber</div>
+          <div id="saboresPlano" class="lista-sabores"></div>
+          <button class="btn-principal" id="btnSalvarSabores" onclick="salvarSaboresPlano()">SALVAR SABORES</button>
+          <button class="btn-secundario" id="btnPagarPlano" onclick="pagarPlano()">REALIZAR PAGAMENTO</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-acucar" id="modalAcucar">
+      <div class="modal-conteudo">
+        <div class="titulo-secao">Como voce quer o suco?</div>
+        <p id="modalProdutoNome"></p>
+        <button onclick="confirmarAcucar('Sem acucar')">Sem acucar</button>
+        <button onclick="confirmarAcucar('1 colher de acucar')">Com acucar - 1 colher</button>
+        <button onclick="confirmarAcucar('2 colheres de acucar')">Com acucar - 2 colheres</button>
+        <button class="btn-secundario" onclick="fecharModalAcucar()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/loja.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco Ativo | Entrar</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela">
+    <div class="folha topo-esq" data-folha></div>
+    <div class="folha topo-dir" data-folha></div>
+    <div class="selo-natural">100% NATURAL</div>
+
+    <div class="conteudo">
+      <div class="logo-badge" data-logo></div>
+      <h1 class="titulo-boasvindas">Bem-vindo a sua<br>Conta Natural</h1>
+
+      <form id="formLogin">
+        <div class="campo">
+          <span data-icone="usuario"></span>
+          <input type="text" id="usuario" placeholder="Nome de Usuario" required>
+        </div>
+        <div class="campo">
+          <span data-icone="cadeado"></span>
+          <input type="password" id="senha" placeholder="Senha" required>
+        </div>
+        <p class="mensagem-erro" id="msgErro"></p>
+        <button type="submit" class="btn-principal">ENTRAR</button>
+      </form>
+
+      <div class="links-auxiliares">
+        <a href="recuperar-senha.html">Esqueceu sua senha?</a>
+        <a href="cadastro.html">Criar nova conta</a>
+        <span class="dica-login">Admin: usuario admin / senha admin123</span>
+      </div>
+    </div>
+
+    <div class="rodape-madeira">
+      <div class="tabua"></div>
+      <div class="tabua fina"></div>
+      <p class="rodape-texto">@ Suco Ativo, Natural, Fresco e Ativo!</p>
+    </div>
+  </div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

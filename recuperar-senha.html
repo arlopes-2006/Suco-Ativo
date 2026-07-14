@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco Ativo | Redefinir Senha</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela">
+    <div class="folha topo-esq" data-folha></div>
+    <div class="folha topo-dir" data-folha></div>
+    <div class="selo-natural">100% NATURAL</div>
+
+    <div class="conteudo">
+      <div class="logo-badge" data-logo></div>
+      <h2 class="subtitulo">Redefinir Senha</h2>
+
+      <form id="formRedefinir">
+        <div class="campo">
+          <span data-icone="cadeado"></span>
+          <input type="password" id="novaSenha" placeholder="Nova senha" required minlength="6">
+        </div>
+        <div class="campo">
+          <span data-icone="cadeado"></span>
+          <input type="password" id="confirmaSenha" placeholder="Confirme a nova senha" required minlength="6">
+        </div>
+        <p class="mensagem-erro" id="msgErro"></p>
+        <p class="mensagem-sucesso" id="msgSucesso"></p>
+        <button type="submit" class="btn-principal">ALTERAR</button>
+      </form>
+
+      <div class="links-auxiliares">
+        <a href="index.html">Voltar para o login</a>
+      </div>
+    </div>
+
+    <div class="rodape-madeira">
+      <div class="tabua"></div>
+      <div class="tabua fina"></div>
+      <p class="rodape-texto">@ Suco Ativo, Natural, Fresco e Ativo!</p>
+    </div>
+  </div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

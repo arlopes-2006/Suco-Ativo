@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco Ativo | Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela tela-admin app-com-menu">
+    <aside class="menu-lateral" id="menuAdmin">
+      <div class="menu-cabecalho">
+        <div class="logo-pequeno" data-logo></div>
+        <button class="botao-fechar" onclick="alternarMenuAdmin()">x</button>
+      </div>
+      <button class="item-menu ativo" data-admin-aba="painel">Painel</button>
+      <button class="item-menu" data-admin-aba="loja">Loja</button>
+      <button class="item-menu" data-admin-aba="catalogo">Produtos</button>
+      <button class="item-menu" data-admin-aba="categorias">Categorias</button>
+      <button class="item-menu" data-admin-aba="financeiro">Financeiro</button>
+      <button class="item-menu" data-admin-aba="usuarios">Usuarios</button>
+      <button class="item-menu sair" onclick="sairAdmin()">Sair</button>
+    </aside>
+
+    <div class="sobreposicao-menu" id="overlayAdmin" onclick="alternarMenuAdmin()"></div>
+
+    <div class="cabecalho-loja admin-topo">
+      <div class="linha-topo">
+        <button class="icone-menu botao-icone" onclick="alternarMenuAdmin()" title="Menu" data-icone="menu"></button>
+        <div class="logo-pequeno" data-logo></div>
+        <a class="link-admin-loja" href="loja.html">Ver loja</a>
+      </div>
+      <h1 class="saudacao" id="tituloAdmin">Painel administrativo</h1>
+      <p class="subsaudacao">Controle usuarios, loja, vendas, planos, gastos e catalogo.</p>
+    </div>
+
+    <main class="admin-corpo">
+      <section class="aba-admin ativa" id="aba-painel">
+        <div class="metricas-admin">
+          <div class="metrica"><span>Logins</span><strong id="totalUsuarios">0</strong></div>
+          <div class="metrica"><span>Planos pagos</span><strong id="totalPlanos">0</strong></div>
+          <div class="metrica"><span>Sucos vendidos</span><strong id="totalSucos">0</strong></div>
+          <div class="metrica"><span>Lucro</span><strong id="totalLucro">R$ 0,00</strong></div>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao">Resumo de vendas</div>
+          <div class="lista-admin" id="resumoVendas"></div>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao">Ultimos pedidos</div>
+          <div id="listaPedidos" class="lista-admin"></div>
+        </div>
+      </section>
+
+      <section class="aba-admin" id="aba-loja">
+        <div class="painel-admin painel-largo">
+          <div class="titulo-secao">Informacoes da loja</div>
+          <form id="formLoja" class="form-admin">
+            <label class="rotulo-campo" for="lojaNome">Nome da loja</label>
+            <input type="text" id="lojaNome" required>
+            <label class="rotulo-campo" for="lojaTelefone">Telefone</label>
+            <input type="text" id="lojaTelefone">
+            <label class="rotulo-campo" for="lojaEndereco">Endereco</label>
+            <input type="text" id="lojaEndereco">
+            <label class="rotulo-campo" for="lojaHorario">Horario</label>
+            <input type="text" id="lojaHorario">
+            <label class="rotulo-campo" for="lojaDescricao">Descricao</label>
+            <textarea id="lojaDescricao" rows="4"></textarea>
+            <button type="submit" class="btn-principal">SALVAR LOJA</button>
+            <p class="mensagem-sucesso" id="msgLoja"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="aba-admin" id="aba-catalogo">
+        <div class="painel-admin">
+          <div class="titulo-secao">Produtos cadastrados</div>
+          <div id="listaProdutosAdmin" class="lista-admin"></div>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao" id="tituloFormProduto">Editar produto</div>
+          <form id="formProduto" class="form-admin">
+            <input type="hidden" id="produtoId">
+            <label class="rotulo-campo" for="produtoNome">Nome</label>
+            <input type="text" id="produtoNome" required>
+            <label class="rotulo-campo" for="produtoPreco">Valor</label>
+            <input type="number" id="produtoPreco" step="0.01" min="0" required>
+            <label class="rotulo-campo" for="produtoCategoria">Categoria</label>
+            <select id="produtoCategoria"></select>
+            <label class="rotulo-campo" for="produtoDesc">Descricao do sabor</label>
+            <textarea id="produtoDesc" rows="3" required></textarea>
+            <label class="rotulo-campo" for="produtoFoto">Foto por URL</label>
+            <input type="url" id="produtoFoto" placeholder="https://...">
+            <label class="rotulo-campo" for="produtoArquivo">Ou enviar foto do computador</label>
+            <input type="file" id="produtoArquivo" accept="image/*">
+            <div class="preview-admin" id="previewProduto"></div>
+            <button type="submit" class="btn-principal">SALVAR PRODUTO</button>
+            <button type="button" class="btn-secundario" onclick="novoProduto()">NOVO PRODUTO</button>
+            <p class="mensagem-sucesso" id="msgProduto"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="aba-admin" id="aba-categorias">
+        <div class="painel-admin">
+          <div class="titulo-secao">Categorias</div>
+          <div id="listaCategoriasAdmin" class="lista-admin"></div>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao">Criar categoria</div>
+          <form id="formCategoria" class="form-admin">
+            <label class="rotulo-campo" for="categoriaNome">Nome da categoria</label>
+            <input type="text" id="categoriaNome" required>
+            <button type="submit" class="btn-principal">CRIAR CATEGORIA</button>
+            <p class="mensagem-sucesso" id="msgCategoria"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="aba-admin" id="aba-financeiro">
+        <div class="metricas-admin">
+          <div class="metrica"><span>Avulso</span><strong id="receitaAvulso">R$ 0,00</strong></div>
+          <div class="metrica"><span>Planos</span><strong id="receitaPlanos">R$ 0,00</strong></div>
+          <div class="metrica"><span>Gastos</span><strong id="totalGastos">R$ 0,00</strong></div>
+          <div class="metrica"><span>Margem</span><strong id="margemLucro">0%</strong></div>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao">Adicionar gasto</div>
+          <form id="formGasto" class="form-admin">
+            <label class="rotulo-campo" for="gastoDescricao">Descricao</label>
+            <input type="text" id="gastoDescricao" required>
+            <label class="rotulo-campo" for="gastoValor">Valor</label>
+            <input type="number" id="gastoValor" step="0.01" min="0" required>
+            <button type="submit" class="btn-principal">SALVAR GASTO</button>
+          </form>
+        </div>
+
+        <div class="painel-admin">
+          <div class="titulo-secao">Gastos lancados</div>
+          <div id="listaGastos" class="lista-admin"></div>
+        </div>
+      </section>
+
+      <section class="aba-admin" id="aba-usuarios">
+        <div class="painel-admin painel-largo">
+          <div class="titulo-secao">Usuarios cadastrados</div>
+          <div id="listaUsuarios" class="lista-admin"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/componentes.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
